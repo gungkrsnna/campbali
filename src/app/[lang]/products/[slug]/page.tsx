@@ -5,7 +5,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { locales } from "@/i18n/config";
 import { getDictionary, getLocale } from "@/i18n/get-dictionary";
-import { getProduct, products } from "@/content/products";
+import { getProduct, getProducts } from "@/lib/site-content";
 import { localePath } from "@/lib/paths";
 import { AddToListButton } from "@/components/inquiry/AddToListButton";
 import { ProductOrdering } from "@/components/products/ProductOrdering";
@@ -15,14 +15,14 @@ import { Reveal } from "@/components/ui/Reveal";
 import { TextLink } from "@/components/ui/TextLink";
 
 export async function generateStaticParams() {
-  return products.map((p) => ({ slug: p.slug }));
+  return (await getProducts()).map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({
   params,
 }: PageProps<"/[lang]/products/[slug]">): Promise<Metadata> {
   const { slug } = await params;
-  const product = getProduct(slug);
+  const product = await getProduct(slug);
   if (!product) return {};
   const locale = await getLocale();
   return {
@@ -38,13 +38,13 @@ export default async function ProductPage({
   params,
 }: PageProps<"/[lang]/products/[slug]">) {
   const { slug } = await params;
-  const product = getProduct(slug);
+  const product = await getProduct(slug);
   if (!product) notFound();
 
   const locale = await getLocale();
   const dict = await getDictionary();
   const t = dict.products;
-  const related = products.filter((item) => item.slug !== slug)
+  const related = (await getProducts()).filter((item) => item.slug !== slug)
     .sort((a, b) => Number(b.category === product.category) - Number(a.category === product.category))
     .slice(0, 3);
 

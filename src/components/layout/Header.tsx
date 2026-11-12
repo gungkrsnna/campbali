@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/get-dictionary";
-import { navItems, site } from "@/content/site";
+import { navItems } from "@/content/site";
 import { localePath } from "@/lib/paths";
 import { Container } from "@/components/ui/Container";
 import { LanguageSwitcher } from "./LanguageSwitcher";
@@ -48,9 +48,11 @@ function useHideOnScroll(pathname: string, threshold = 80) {
 export function Header({
   locale,
   labels,
+  siteName,
 }: {
   locale: Locale;
   labels: Dictionary["nav"];
+  siteName: string;
 }) {
   const pathname = usePathname();
   const [menu, setMenu] = useState({ pathname, open: false, closedByNavigation: false });
@@ -148,7 +150,7 @@ export function Header({
             className="flex min-h-11 shrink-0 items-center gap-2 whitespace-nowrap font-serif text-xl font-semibold text-primary sm:gap-2.5 sm:text-2xl"
           >
             <LogoMark className="h-7 w-7 shrink-0 sm:h-8 sm:w-8" />
-            {site.name}
+            {siteName}
           </Link>
 
           <nav className="hidden items-center gap-8 lg:flex">{desktopLinks}</nav>

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { PageTransition } from "@/components/layout/PageTransition";
 import { locales } from "@/i18n/config";
 import { getDictionary, getLocale } from "@/i18n/get-dictionary";
-import { products } from "@/content/products";
+import { getCategories, getProducts } from "@/lib/site-content";
 import { localePath } from "@/lib/paths";
 import { Eyebrow } from "@/components/concept-luxe/Bleed";
 import { ProductCatalogue } from "@/components/products/ProductCatalogue";
@@ -25,6 +25,7 @@ export default async function ProductsPage() {
   const locale = await getLocale();
   const dict = await getDictionary();
   const t = dict.products;
+  const [products, categories] = await Promise.all([getProducts(), getCategories()]);
 
   return (
     <PageTransition>
@@ -46,7 +47,7 @@ export default async function ProductsPage() {
       <section aria-labelledby="catalogue-title" className="pb-16 sm:pb-24 lg:pb-28">
         <Container>
           <h2 id="catalogue-title" className="sr-only">{t.catalogue}</h2>
-          <ProductCatalogue products={products} locale={locale} labels={t} />
+          <ProductCatalogue products={products} categories={categories.map((category) => category.slug)} locale={locale} labels={t} />
         </Container>
       </section>
       <ProductOrdering locale={locale} dict={dict} />

@@ -4,6 +4,7 @@ import Image from "next/image";
 import { locales } from "@/i18n/config";
 import { getDictionary, getLocale } from "@/i18n/get-dictionary";
 import { buildWhatsAppUrl } from "@/lib/inquiry";
+import { getSettings } from "@/lib/site-content";
 import { localePath } from "@/lib/paths";
 import { Eyebrow } from "@/components/concept-luxe/Bleed";
 import { buttonClass } from "@/components/ui/Button";
@@ -27,6 +28,7 @@ export default async function CommunityPage() {
   const locale = await getLocale();
   const dict = await getDictionary();
   const t = dict.community;
+  const { whatsappNumber } = await getSettings();
 
   return (
     <PageTransition>
@@ -52,7 +54,7 @@ export default async function CommunityPage() {
           <figure className="mt-10 sm:mt-14 lg:mt-16">
             <div className="relative aspect-[4/3] overflow-hidden bg-surface sm:aspect-[16/7]">
               <Image
-                src="/images/home/symmetrical/coconut-grove.webp"
+                src={dict.images.communityHero}
                 alt={t.landscapeAlt}
                 fill
                 preload
@@ -117,7 +119,7 @@ export default async function CommunityPage() {
             <h2 id="community-next-title" className="mt-6 text-balance font-serif text-4xl font-normal leading-[1.15] sm:text-5xl lg:text-6xl">{t.closingTitle}</h2>
             <p className="mx-auto mt-6 max-w-md font-light leading-relaxed text-muted">{t.closingText}</p>
             <div className="mt-7 flex flex-col items-center gap-3 sm:mt-9 sm:flex-row sm:justify-center sm:gap-7">
-              <a href={buildWhatsAppUrl(t.whatsappMessage)} target="_blank" rel="noopener noreferrer" className={`${buttonClass()} w-full px-7 py-3 sm:w-auto`}>{dict.contact.whatsapp}</a>
+              <a href={buildWhatsAppUrl(whatsappNumber, t.whatsappMessage)} target="_blank" rel="noopener noreferrer" className={`${buttonClass()} w-full px-7 py-3 sm:w-auto`}>{dict.contact.whatsapp}</a>
               <TextLink href={localePath(locale, "/products")} className="min-h-11 sm:min-h-11">{dict.home.ctaProducts}</TextLink>
             </div>
           </Reveal>

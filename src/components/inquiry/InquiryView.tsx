@@ -13,6 +13,7 @@ import {
   type CustomerDetails,
 } from "@/lib/inquiry";
 import { localePath } from "@/lib/paths";
+import type { Product } from "@/content/products";
 import { buttonClass } from "@/components/ui/Button";
 
 const inputClass =
@@ -22,13 +23,19 @@ export function InquiryView({
   locale,
   t,
   browseHref,
+  catalogue,
+  whatsappNumber,
+  siteName,
 }: {
   locale: Locale;
   t: Dictionary["inquiry"];
   browseHref: string;
+  catalogue: Product[];
+  whatsappNumber: string;
+  siteName: string;
 }) {
   const items = useInquiryList();
-  const rows = resolveItems(items, locale);
+  const rows = resolveItems(items, locale, catalogue);
   const [details, setDetails] = useState<CustomerDetails>({
     name: "",
     phone: "",
@@ -50,13 +57,13 @@ export function InquiryView({
 
   const sendWhatsApp = () => {
     if (!validate()) return;
-    const message = buildWhatsAppMessage(items, details, locale, t);
-    window.open(buildWhatsAppUrl(message), "_blank", "noopener");
+    const message = buildWhatsAppMessage(items, details, locale, t, catalogue);
+    window.open(buildWhatsAppUrl(whatsappNumber, message), "_blank", "noopener");
   };
 
   const downloadPdf = () => {
     if (!validate()) return;
-    downloadInquiryPdf(items, details, locale, t);
+    downloadInquiryPdf(items, details, locale, t, catalogue, siteName);
   };
 
   if (rows.length === 0) {

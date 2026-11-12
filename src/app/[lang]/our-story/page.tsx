@@ -57,7 +57,7 @@ export default async function OurStoryPage() {
 
         <figure className="relative mt-16 h-72 overflow-hidden sm:mt-20 sm:h-96 lg:h-[30rem]">
           <Image
-            src="/images/home/symmetrical/coconut-grove.webp"
+            src={dict.images.storyLandscape}
             alt={dict.home.processImageAlt}
             fill
             sizes="100vw"
@@ -91,7 +91,7 @@ export default async function OurStoryPage() {
         </Container>
       </section>
 
-      <LuxeTimeline label={t.timelineTitle} milestones={t.timeline} controls={t.timelineControls} />
+      {t.timeline.length > 0 && <LuxeTimeline label={t.timelineTitle} milestones={t.timeline} controls={t.timelineControls} />}
 
       <section aria-labelledby="purpose-title" className="border-y border-border bg-surface/40">
         <Container className="grid gap-12 py-16 sm:py-24 md:grid-cols-2 md:items-center lg:gap-24 lg:py-28">
@@ -99,7 +99,7 @@ export default async function OurStoryPage() {
             <figure>
               <div className="relative aspect-[4/5] overflow-hidden">
                 <Image
-                  src="/images/home/coconut-oil-elegant-still-life.webp"
+                  src={dict.images.storyPurpose}
                   alt={t.productImageAlt}
                   fill
                   sizes="(min-width: 1440px) 560px, (min-width: 768px) 45vw, 100vw"

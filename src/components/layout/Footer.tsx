@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { locales, localeLabels, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/get-dictionary";
-import { hasWhatsApp, navItems, site } from "@/content/site";
+import { navItems } from "@/content/site";
+import type { SiteSettings } from "@/lib/site-content";
 import { buildWhatsAppUrl } from "@/lib/inquiry";
 import { localePath } from "@/lib/paths";
 import { Container } from "@/components/ui/Container";
@@ -12,7 +13,7 @@ const link = "text-primary-foreground/80 transition-colors hover:text-primary-fo
 
 // Four columns: brand · explore · contact · follow & language.
 // Stacks to two columns on tablet and one on mobile.
-export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
+export function Footer({ locale, dict, site }: { locale: Locale; dict: Dictionary; site: SiteSettings }) {
   const t = dict.footer;
 
   return (
@@ -47,10 +48,10 @@ export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
         <div className="lg:col-span-3">
           <h2 className={heading}>{t.contactTitle}</h2>
           <ul className="mt-5 space-y-3 text-sm">
-            {hasWhatsApp && (
+            {site.whatsappNumber && (
               <li>
                 <a
-                  href={buildWhatsAppUrl(dict.home.faqMessage)}
+                  href={buildWhatsAppUrl(site.whatsappNumber, dict.home.faqMessage)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className={link}
@@ -66,20 +67,24 @@ export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
                 </a>
               </li>
             )}
-            <li className="text-primary-foreground/80">{site.location}</li>
+            {site.location && <li className="text-primary-foreground/80">{site.location}</li>}
           </ul>
         </div>
 
         <div className="lg:col-span-2">
-          <h2 className={heading}>{t.follow}</h2>
-          <ul className="mt-5 space-y-3 text-sm">
-            <li>
-              <a href={site.instagram} target="_blank" rel="noopener noreferrer" className={link}>
-                {t.instagram}
-              </a>
-            </li>
-          </ul>
-          <h2 className={`${heading} mt-8`}>{dict.nav.language}</h2>
+          {site.instagram && (
+            <>
+              <h2 className={heading}>{t.follow}</h2>
+              <ul className="mt-5 mb-8 space-y-3 text-sm">
+                <li>
+                  <a href={site.instagram} target="_blank" rel="noopener noreferrer" className={link}>
+                    {t.instagram}
+                  </a>
+                </li>
+              </ul>
+            </>
+          )}
+          <h2 className={heading}>{dict.nav.language}</h2>
           <ul className="mt-5 flex gap-4 text-sm">
             {locales.map((l) => (
               <li key={l}>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getDictionary, getLocale } from "@/i18n/get-dictionary";
 import type { Dictionary } from "@/i18n/get-dictionary";
 import { buildWhatsAppUrl } from "@/lib/inquiry";
+import { getSettings } from "@/lib/site-content";
 import { localePath } from "@/lib/paths";
 import { ComingSoon } from "@/components/sections/ComingSoon";
 
@@ -25,7 +26,7 @@ export async function ComingSoonPage({ page, label }: { page: NavKey; label?: st
       title={t.title}
       text={t.text}
       home={{ href: localePath(locale), label: t.home }}
-      whatsapp={{ href: buildWhatsAppUrl(t.message), label: t.whatsapp }}
+      whatsapp={{ href: buildWhatsAppUrl((await getSettings()).whatsappNumber, t.message), label: t.whatsapp }}
     />
   );
 }

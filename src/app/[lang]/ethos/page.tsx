@@ -57,7 +57,7 @@ export default async function EthosPage() {
           <figure className="min-w-0 md:col-span-5 md:col-start-8">
             <div className="relative aspect-[5/4] max-h-[36rem] overflow-hidden bg-surface md:aspect-[4/5]">
               <Image
-                src="/images/home/variants/coconut-grove.webp"
+                src={dict.images.ethosHero}
                 alt={t.heroImageAlt}
                 fill
                 sizes="(min-width: 1440px) 520px, (min-width: 768px) 42vw, 100vw"

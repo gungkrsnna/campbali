@@ -3,7 +3,7 @@ import { PageTransition } from "@/components/layout/PageTransition";
 import Link from "next/link";
 import { locales } from "@/i18n/config";
 import { getDictionary, getLocale } from "@/i18n/get-dictionary";
-import { hasWhatsApp, site } from "@/content/site";
+import { getSettings } from "@/lib/site-content";
 import { localePath } from "@/lib/paths";
 import { Eyebrow } from "@/components/concept-luxe/Bleed";
 import { ContactForm } from "@/components/contact/ContactForm";
@@ -28,8 +28,9 @@ export default async function ContactPage() {
   const locale = await getLocale();
   const dict = await getDictionary();
   const t = dict.contact;
-  const whatsappNumber = hasWhatsApp ? site.whatsappNumber : null;
-  const email = site.email && !site.email.endsWith(".example") ? site.email : null;
+  const settings = await getSettings();
+  const whatsappNumber = settings.whatsappNumber || null;
+  const email = settings.email || null;
 
   return (
     <PageTransition>

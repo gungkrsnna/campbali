@@ -378,5 +378,15 @@
     "home": "Back to home",
     "whatsapp": "Chat on WhatsApp",
     "message": "Hello Camp Bali!"
+  },
+  "images": {
+    "homeHero": "/images/home/model-dynamic-coconut-oil.webp",
+    "homeStory": "/images/home/variants/coconut-linen.webp",
+    "homeProcess": "/images/home/symmetrical/coconut-grove.webp",
+    "homeWholesale": "/images/home/model-satin-turn-coconut-oil.webp",
+    "storyLandscape": "/images/home/symmetrical/coconut-grove.webp",
+    "storyPurpose": "/images/home/coconut-oil-elegant-still-life.webp",
+    "ethosHero": "/images/home/variants/coconut-grove.webp",
+    "communityHero": "/images/home/symmetrical/coconut-grove.webp"
   }
 }

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { categories, type Product, type ProductCategory } from "@/content/products";
+import type { Product } from "@/content/products";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/get-dictionary";
 import { localePath } from "@/lib/paths";
@@ -11,21 +11,24 @@ import { ProductImage } from "@/components/sections/ProductImage";
 
 export function ProductCatalogue({
   products,
+  categories,
   locale,
   labels,
 }: {
   products: Product[];
+  /** Category slugs in display order. */
+  categories: string[];
   locale: Locale;
   labels: Dictionary["products"];
 }) {
-  const [category, setCategory] = useState<ProductCategory | "all">("all");
+  const [category, setCategory] = useState<string>("all");
   const count = products.filter((product) => category === "all" || product.category === category).length;
 
   return (
     <>
       <div className="border-y border-border py-5 sm:py-6">
         <div role="group" aria-label={labels.filterLabel} className="flex flex-wrap gap-2 sm:gap-3">
-          {(["all", ...categories] as const).map((value) => (
+          {["all", ...categories].map((value) => (
             <button
               key={value}
               type="button"

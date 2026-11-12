@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { PageTransition } from "@/components/layout/PageTransition";
 import { getDictionary, getLocale } from "@/i18n/get-dictionary";
+import { getProducts, getSettings } from "@/lib/site-content";
 import { localePath } from "@/lib/paths";
 import { Container } from "@/components/ui/Container";
 import { PageHeader } from "@/components/ui/PageHeader";
@@ -14,6 +15,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function InquiryPage() {
   const locale = await getLocale();
   const dict = await getDictionary();
+  const [products, settings] = await Promise.all([getProducts(), getSettings()]);
 
   return (
     <PageTransition>
@@ -23,6 +25,9 @@ export default async function InquiryPage() {
           locale={locale}
           t={dict.inquiry}
           browseHref={localePath(locale, "/products")}
+          catalogue={products}
+          whatsappNumber={settings.whatsappNumber}
+          siteName={settings.name}
         />
       </Container>
     </PageTransition>

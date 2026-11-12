@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import { Bodoni_Moda, Jost } from "next/font/google";
 import { locales } from "@/i18n/config";
 import { getDictionary, getLocale } from "@/i18n/get-dictionary";
+import { getSettings } from "@/lib/site-content";
 import { localePath } from "@/lib/paths";
 import { Header } from "@/components/layout/Header";
 import { NavigationEffects } from "@/components/layout/NavigationEffects";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingListButton } from "@/components/inquiry/FloatingListButton";
+import { EditorSlot } from "@/components/editor/EditorSlot";
 import "../globals.css";
 
 // Deep Green Luxe: high-contrast serif headings and geometric sans body text.
@@ -32,6 +34,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
   const locale = await getLocale();
   const dict = await getDictionary();
+  const settings = await getSettings();
 
   return (
     <html
@@ -40,10 +43,11 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
     >
       <body className="flex min-h-full flex-col font-sans">
         <NavigationEffects />
-        <Header locale={locale} labels={dict.nav} />
+        <Header locale={locale} labels={dict.nav} siteName={settings.name} />
         <main className="flex-1">{children}</main>
-        <Footer locale={locale} dict={dict} />
+        <Footer locale={locale} dict={dict} site={settings} />
         <FloatingListButton locale={locale} label={dict.nav.inquiry} />
+        <EditorSlot />
       </body>
     </html>
   );

@@ -1,6 +1,12 @@
 import type { NextConfig } from "next";
 
+// Photos uploaded in the admin live in the Supabase "media" bucket; only that bucket is allowed.
+const supabaseUrl = process.env.SUPABASE_URL;
+
 const nextConfig: NextConfig = {
+  images: {
+    remotePatterns: supabaseUrl ? [new URL(`${supabaseUrl.replace(/\/$/, "")}/storage/v1/object/public/media/**`)] : [],
+  },
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,

@@ -1,8 +1,6 @@
 import { getDictionary, getLocale } from "@/i18n/get-dictionary";
 import { PageTransition } from "@/components/layout/PageTransition";
-import { getProduct, productsIn } from "@/content/products";
-import { testimonials } from "@/content/testimonials";
-import { faqs } from "@/content/faq";
+import { getSettings, getSiteContent } from "@/lib/site-content";
 import { localePath } from "@/lib/paths";
 import { buildWhatsAppUrl } from "@/lib/inquiry";
 import { orderPreview } from "@/lib/order-preview";
@@ -23,7 +21,12 @@ export default async function HomePage() {
   const locale = await getLocale();
   const dict = await getDictionary();
   const t = dict.products;
-  const vco = getProduct("virgin-coconut-oil")!;
+  const content = await getSiteContent();
+  const settings = await getSettings();
+  const whatsapp = (message: string) => buildWhatsAppUrl(settings.whatsappNumber, message);
+  const productsIn = (category: string) => content.products.filter((product) => product.category === category);
+  // The spotlight shows the Virgin Coconut Oil, or the first product of the "vco" category.
+  const vco = content.products.find((product) => product.slug === "virgin-coconut-oil") ?? productsIn("vco")[0];
   const productsLink = { href: localePath(locale, "/products"), label: dict.home.viewAll };
 
   return (
@@ -34,7 +37,7 @@ export default async function HomePage() {
         tagline={dict.home.tagline}
         primary={{ href: localePath(locale, "/products"), label: dict.home.ctaProducts }}
         secondary={{ href: localePath(locale, "/our-story"), label: dict.home.ctaStory }}
-        image={{ src: "/images/home/model-dynamic-coconut-oil.webp", alt: dict.home.businessImageAlt }}
+        image={{ src: dict.images.homeHero, alt: dict.home.businessImageAlt }}
       />
 
       <LuxeStats stats={dict.home.stats} />
@@ -46,20 +49,22 @@ export default async function HomePage() {
         highlight={dict.home.journeyHighlight}
         story={dict.home.journeyStory}
         link={{ href: localePath(locale, "/our-story"), label: dict.home.journeyLink }}
-        image={{ src: "/images/home/variants/coconut-linen.webp", alt: dict.home.journeyImageAlt }}
+        image={{ src: dict.images.homeStory, alt: dict.home.journeyImageAlt }}
       />
 
-      <LuxeTimeline label={dict.story.timelineTitle} milestones={dict.story.timeline} controls={dict.story.timelineControls} />
+      {dict.story.timeline.length > 0 && <LuxeTimeline label={dict.story.timelineTitle} milestones={dict.story.timeline} controls={dict.story.timelineControls} />}
 
-      <LuxeVco
-        product={vco}
-        label={dict.home.vcoLabel}
-        detailsLabel={dict.home.vcoDetails}
-        locale={locale}
-        t={t}
-      />
+      {vco && (
+        <LuxeVco
+          product={vco}
+          label={dict.home.vcoLabel}
+          detailsLabel={dict.home.vcoDetails}
+          locale={locale}
+          t={t}
+        />
+      )}
 
-      <LuxeCollection
+      {productsIn("oils").length > 0 && <LuxeCollection
         eyebrow={dict.home.luxeCollection}
         title={t.categories.oils}
         intro={dict.home.oilsIntro}
@@ -67,9 +72,9 @@ export default async function HomePage() {
         products={productsIn("oils")}
         locale={locale}
         t={t}
-      />
+      />}
 
-      <LuxeCollection
+      {productsIn("foods").length > 0 && <LuxeCollection
         eyebrow={dict.home.luxeCollection}
         title={t.categories.foods}
         intro={dict.home.pantryIntro}
@@ -77,14 +82,14 @@ export default async function HomePage() {
         products={productsIn("foods")}
         locale={locale}
         t={t}
-      />
+      />}
 
       <LuxeProcess
         eyebrow={dict.home.luxeProcess}
         title={dict.home.processTitle}
         intro={dict.home.processIntro}
         steps={dict.home.processSteps}
-        image={{ src: "/images/home/symmetrical/coconut-grove.webp", alt: dict.home.processImageAlt }}
+        image={{ src: dict.images.homeProcess, alt: dict.home.processImageAlt }}
       />
 
       <LuxeValues
@@ -94,33 +99,37 @@ export default async function HomePage() {
         link={{ href: localePath(locale, "/ethos"), label: dict.home.ethosLink }}
       />
 
-      <Testimonials
-        title={dict.home.testimonialsTitle}
-        quotes={testimonials.map((q) => ({ quote: q.quote[locale], name: q.name, role: q.role[locale] }))}
-      />
+      {content.testimonials.length > 0 && (
+        <Testimonials
+          title={dict.home.testimonialsTitle}
+          quotes={content.testimonials.map((q) => ({ quote: q.quote[locale], name: q.name, role: q.role[locale] }))}
+        />
+      )}
 
       <HowToOrder
         title={dict.home.orderTitle}
         intro={dict.home.orderIntro}
         steps={dict.home.orderSteps}
         cta={{ href: localePath(locale, "/products"), label: dict.home.orderCta }}
-        preview={orderPreview(dict, locale)}
+        preview={orderPreview(dict, locale, content.products, settings.name)}
       />
 
-      <FaqSection
-        title={dict.home.faqTitle}
-        intro={dict.home.faqIntro}
-        items={faqs.map((f) => ({ question: f.question[locale], answer: f.answer[locale] }))}
-        more={{ href: buildWhatsAppUrl(dict.home.faqMessage), label: dict.home.faqMore }}
-      />
+      {content.faqs.length > 0 && (
+        <FaqSection
+          title={dict.home.faqTitle}
+          intro={dict.home.faqIntro}
+          items={content.faqs.map((f) => ({ question: f.question[locale], answer: f.answer[locale] }))}
+          more={{ href: whatsapp(dict.home.faqMessage), label: dict.home.faqMore }}
+        />
+      )}
 
       <LuxeBusiness
         label={dict.home.businessLabel}
         title={dict.home.businessTitle}
         text={dict.home.businessText}
-        whatsapp={{ href: buildWhatsAppUrl(dict.home.businessMessage), label: dict.home.businessWhatsApp }}
+        whatsapp={{ href: whatsapp(dict.home.businessMessage), label: dict.home.businessWhatsApp }}
         contact={{ href: localePath(locale, "/contact"), label: dict.home.businessContact }}
-        image={{ src: "/images/home/model-satin-turn-coconut-oil.webp", alt: dict.home.luxeHeroAlt }}
+        image={{ src: dict.images.homeWholesale, alt: dict.home.luxeHeroAlt }}
       />
 
     </PageTransition>

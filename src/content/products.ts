@@ -1,6 +1,7 @@
 import type { Locale } from "@/i18n/config";
 
-export type ProductCategory = "vco" | "oils" | "foods";
+/** A category slug (managed in the admin under Categories). */
+export type ProductCategory = string;
 
 type Localized = Record<Locale, string>;
 
@@ -15,12 +16,14 @@ export type Product = {
   description: Localized;
   /** Ordered smallest → largest. */
   variants: Variant[];
-  /** Path under /public, e.g. "/images/products/vco.jpg". */
+  /** Path under /public ("/images/products/vco.jpg") or an uploaded photo's address. */
   image?: string;
 };
 
 export const categories: ProductCategory[] = ["vco", "oils", "foods"];
 
+// Built-in catalogue: the starting content imported into the admin, and the fallback while
+// nothing is published or the API is down. The live catalogue comes from lib/site-content.ts.
 // Source: docs/2026 Price List.xlsx (prices intentionally not published).
 export const products: Product[] = [
   {
@@ -135,17 +138,3 @@ export const products: Product[] = [
   },
 ];
 
-export const getProduct = (slug: string) =>
-  products.find((p) => p.slug === slug);
-
-export const productsIn = (category: ProductCategory) =>
-  products.filter((p) => p.category === category);
-
-/** Looks up a product and its variant by SKU code. */
-export function findByCode(code: string) {
-  for (const product of products) {
-    const variant = product.variants.find((v) => v.code === code);
-    if (variant) return { product, variant };
-  }
-  return undefined;
-}

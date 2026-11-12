@@ -1,7 +1,6 @@
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/get-dictionary";
-import { findByCode } from "@/content/products";
-import { site } from "@/content/site";
+import type { Product } from "@/content/products";
 
 /** One line in the list: a product size (SKU code) and how many. */
 export type InquiryItem = { code: string; qty: number };
@@ -15,10 +14,19 @@ export type CustomerDetails = {
 
 type Labels = Dictionary["inquiry"];
 
+/** Looks up a product and its variant by SKU code. */
+function findByCode(catalogue: Product[], code: string) {
+  for (const product of catalogue) {
+    const variant = product.variants.find((v) => v.code === code);
+    if (variant) return { product, variant };
+  }
+  return undefined;
+}
+
 /** Resolves list items to display rows, dropping SKUs that no longer exist. */
-export function resolveItems(items: InquiryItem[], locale: Locale) {
+export function resolveItems(items: InquiryItem[], locale: Locale, catalogue: Product[]) {
   return items.flatMap((item) => {
-    const found = findByCode(item.code);
+    const found = findByCode(catalogue, item.code);
     if (!found) return [];
     return [
       {
@@ -37,8 +45,9 @@ export function buildWhatsAppMessage(
   details: CustomerDetails,
   locale: Locale,
   t: Labels,
+  catalogue: Product[],
 ) {
-  const rows = resolveItems(items, locale).map(
+  const rows = resolveItems(items, locale, catalogue).map(
     (row, i) => `${i + 1}. ${row.name} ${row.size} (${row.code}) × ${row.qty}`,
   );
 
@@ -60,8 +69,9 @@ export function buildWhatsAppMessage(
   ].join("\n");
 }
 
-export function buildWhatsAppUrl(message: string) {
-  return `https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent(message)}`;
+/** WhatsApp chat link with a prefilled message. Without a number, WhatsApp asks whom to send it to. */
+export function buildWhatsAppUrl(number: string, message: string) {
+  return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
 }
 
 /** Generates the inquiry as a PDF and triggers a download (client-side only). */
@@ -70,6 +80,8 @@ export async function downloadInquiryPdf(
   details: CustomerDetails,
   locale: Locale,
   t: Labels,
+  catalogue: Product[],
+  siteName: string,
 ) {
   const { jsPDF } = await import("jspdf");
   const doc = new jsPDF();
@@ -77,7 +89,7 @@ export async function downloadInquiryPdf(
   let y = 24;
 
   doc.setFont("helvetica", "bold").setFontSize(18);
-  doc.text(`${site.name} — ${t.docTitle}`, left, y);
+  doc.text(`${siteName} — ${t.docTitle}`, left, y);
   y += 8;
   doc.setFont("helvetica", "normal").setFontSize(10);
   doc.text(`${t.date}: ${new Date().toLocaleDateString(locale)}`, left, y);
@@ -108,7 +120,7 @@ export async function downloadInquiryPdf(
   y += 9;
   doc.setFont("helvetica", "normal");
 
-  resolveItems(items, locale).forEach((row, i) => {
+  resolveItems(items, locale, catalogue).forEach((row, i) => {
     const nameLines: string[] = doc.splitTextToSize(row.name, col.size - col.name - 4);
     if (y + nameLines.length * 5 > 275) {
       doc.addPage();
