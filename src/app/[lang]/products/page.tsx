@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { PageTransition } from "@/components/layout/PageTransition";
-import { locales } from "@/i18n/config";
 import { getDictionary, getLocale } from "@/i18n/get-dictionary";
 import { getCategories, getProducts } from "@/lib/site-content";
 import { localePath } from "@/lib/paths";
@@ -9,16 +8,11 @@ import { ProductCatalogue } from "@/components/products/ProductCatalogue";
 import { ProductOrdering } from "@/components/products/ProductOrdering";
 import { Container } from "@/components/ui/Container";
 import { TextLink } from "@/components/ui/TextLink";
+import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const dict = await getDictionary();
-  return {
-    title: dict.products.title,
-    description: dict.products.description,
-    alternates: {
-      languages: Object.fromEntries(locales.map((locale) => [locale, localePath(locale, "/products")])),
-    },
-  };
+  return pageMetadata({ path: "/products", title: dict.products.title, description: dict.products.description });
 }
 
 export default async function ProductsPage() {

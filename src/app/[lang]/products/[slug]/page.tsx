@@ -3,7 +3,6 @@ import { PageTransition } from "@/components/layout/PageTransition";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { locales } from "@/i18n/config";
 import { getDictionary, getLocale } from "@/i18n/get-dictionary";
 import { getProduct, getProducts } from "@/lib/site-content";
 import { localePath } from "@/lib/paths";
@@ -13,6 +12,8 @@ import { ProductImage } from "@/components/sections/ProductImage";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
 import { TextLink } from "@/components/ui/TextLink";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { absoluteUrl, pageMetadata, pageUrl, SITE_NAME } from "@/lib/seo";
 
 export async function generateStaticParams() {
   return (await getProducts()).map((p) => ({ slug: p.slug }));
@@ -25,13 +26,12 @@ export async function generateMetadata({
   const product = await getProduct(slug);
   if (!product) return {};
   const locale = await getLocale();
-  return {
+  return pageMetadata({
+    path: `/products/${slug}`,
     title: product.name[locale],
     description: product.summary[locale],
-    alternates: {
-      languages: Object.fromEntries(locales.map((language) => [language, localePath(language, `/products/${slug}`)])),
-    },
-  };
+    image: product.image ? { url: product.image, alt: product.name[locale] } : undefined,
+  });
 }
 
 export default async function ProductPage({
@@ -48,8 +48,33 @@ export default async function ProductPage({
     .sort((a, b) => Number(b.category === product.category) - Number(a.category === product.category))
     .slice(0, 3);
 
+  const url = pageUrl(locale, `/products/${slug}`);
+
   return (
     <PageTransition>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "Product",
+          name: product.name[locale],
+          description: product.description[locale],
+          ...(product.image ? { image: absoluteUrl(product.image) } : {}),
+          brand: { "@type": "Brand", name: SITE_NAME },
+          url,
+          // No offers, ratings or reviews: prices are given on request and there are no reviews yet.
+        }}
+      />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: dict.nav.home, item: pageUrl(locale) },
+            { "@type": "ListItem", position: 2, name: dict.nav.products, item: pageUrl(locale, "/products") },
+            { "@type": "ListItem", position: 3, name: product.name[locale], item: url },
+          ],
+        }}
+      />
       <section aria-labelledby="product-title">
         <Container className="pb-16 pt-6 sm:pb-24 sm:pt-10 lg:pb-28">
           <Link href={localePath(locale, "/products")} className="mb-6 inline-flex min-h-11 items-center gap-3 text-sm text-muted transition-colors hover:text-foreground sm:mb-8">

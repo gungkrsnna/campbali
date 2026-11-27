@@ -1,4 +1,7 @@
+import type { Metadata } from "next";
 import { getDictionary, getLocale } from "@/i18n/get-dictionary";
+import { pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { PageTransition } from "@/components/layout/PageTransition";
 import { getSettings, getSiteContent } from "@/lib/site-content";
 import { localePath } from "@/lib/paths";
@@ -16,6 +19,16 @@ import { LuxeBusiness } from "@/components/concept-luxe/LuxeBusiness";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { HowToOrder } from "@/components/sections/HowToOrder";
 import { FaqSection } from "@/components/sections/FaqSection";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const dict = await getDictionary();
+  return pageMetadata({
+    path: "",
+    title: { absolute: dict.meta.title },
+    socialTitle: dict.meta.title,
+    description: dict.meta.description,
+  });
+}
 
 export default async function HomePage() {
   const locale = await getLocale();
@@ -113,6 +126,20 @@ export default async function HomePage() {
         cta={{ href: localePath(locale, "/products"), label: dict.home.orderCta }}
         preview={orderPreview(dict, locale, content.products, settings.name)}
       />
+
+      {content.faqs.length > 0 && (
+        <JsonLd
+          data={{
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: content.faqs.map((f) => ({
+              "@type": "Question",
+              name: f.question[locale],
+              acceptedAnswer: { "@type": "Answer", text: f.answer[locale] },
+            })),
+          }}
+        />
+      )}
 
       {content.faqs.length > 0 && (
         <FaqSection

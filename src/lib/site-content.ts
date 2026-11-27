@@ -22,6 +22,8 @@ export type SiteContent = {
   faqs: { question: Localized; answer: Localized }[];
   milestones: { year: string; title: Localized; text: Localized }[];
   settings: { name: string; whatsappNumber: string; email: string; location: string; instagram: string };
+  /** When this content was published (ISO date); absent for drafts and the built-in content. */
+  publishedAt?: string;
 };
 
 /** Cache tag of the website content; the backend revalidates it on publish (see app/api/revalidate). */
@@ -56,8 +58,8 @@ async function fetchContent(preview: boolean): Promise<SiteContent | null> {
       signal: AbortSignal.timeout(3000),
     });
     if (!res.ok) return null;
-    const body = (await res.json()) as { content: SiteContent };
-    return body.content;
+    const body = (await res.json()) as { content: SiteContent; publishedAt: string | null };
+    return { ...body.content, publishedAt: body.publishedAt ?? undefined };
   } catch {
     return null;
   }

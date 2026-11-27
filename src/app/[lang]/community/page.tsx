@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { PageTransition } from "@/components/layout/PageTransition";
 import Image from "next/image";
-import { locales } from "@/i18n/config";
 import { getDictionary, getLocale } from "@/i18n/get-dictionary";
 import { buildWhatsAppUrl } from "@/lib/inquiry";
 import { getSettings } from "@/lib/site-content";
@@ -11,17 +10,12 @@ import { buttonClass } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
 import { TextLink } from "@/components/ui/TextLink";
+import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const dict = await getDictionary();
 
-  return {
-    title: dict.community.title,
-    description: dict.community.description,
-    alternates: {
-      languages: Object.fromEntries(locales.map((locale) => [locale, localePath(locale, "/community")])),
-    },
-  };
+  return pageMetadata({ path: "/community", title: dict.community.title, description: dict.community.description });
 }
 
 export default async function CommunityPage() {

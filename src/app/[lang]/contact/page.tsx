@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { PageTransition } from "@/components/layout/PageTransition";
 import Link from "next/link";
-import { locales } from "@/i18n/config";
 import { getDictionary, getLocale } from "@/i18n/get-dictionary";
 import { getSettings } from "@/lib/site-content";
 import { localePath } from "@/lib/paths";
@@ -12,16 +11,12 @@ import { buttonClass } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
 import { TextLink } from "@/components/ui/TextLink";
+import { pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
 
 export async function generateMetadata(): Promise<Metadata> {
   const dict = await getDictionary();
-  return {
-    title: dict.contact.title,
-    description: dict.contact.description,
-    alternates: {
-      languages: Object.fromEntries(locales.map((locale) => [locale, localePath(locale, "/contact")])),
-    },
-  };
+  return pageMetadata({ path: "/contact", title: dict.contact.title, description: dict.contact.description });
 }
 
 export default async function ContactPage() {
@@ -109,6 +104,19 @@ export default async function ContactPage() {
           </Reveal>
         </Container>
       </section>
+      {t.questions.length > 0 && (
+        <JsonLd
+          data={{
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: t.questions.map((q) => ({
+              "@type": "Question",
+              name: q.question,
+              acceptedAnswer: { "@type": "Answer", text: q.answer },
+            })),
+          }}
+        />
+      )}
     </PageTransition>
   );
 }

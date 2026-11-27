@@ -15,11 +15,21 @@ export function proxy(request: NextRequest) {
     return NextResponse.redirect(url, 308);
   }
 
-  if (hasLocale(first)) return;
+  let response: NextResponse | undefined;
+  if (!hasLocale(first)) {
+    const url = request.nextUrl.clone();
+    url.pathname = `/${defaultLocale}${pathname === "/" ? "" : pathname}`;
+    response = NextResponse.rewrite(url);
+  }
 
-  const url = request.nextUrl.clone();
-  url.pathname = `/${defaultLocale}${pathname === "/" ? "" : pathname}`;
-  return NextResponse.rewrite(url);
+  // Only www.campbali.com is indexed. Vercel hosts (campbali.vercel.app also serves the
+  // production build, plus every preview URL) are kept out of search results.
+  if (request.headers.get("host")?.endsWith(".vercel.app")) {
+    response ??= NextResponse.next();
+    response.headers.set("X-Robots-Tag", "noindex, nofollow");
+  }
+
+  return response;
 }
 
 export const config = {

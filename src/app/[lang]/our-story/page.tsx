@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { PageTransition } from "@/components/layout/PageTransition";
 import Image from "next/image";
 import Link from "next/link";
-import { locales } from "@/i18n/config";
 import { getDictionary, getLocale } from "@/i18n/get-dictionary";
 import { localePath } from "@/lib/paths";
 import { Eyebrow } from "@/components/concept-luxe/Bleed";
@@ -11,17 +10,12 @@ import { buttonClass } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
 import { TextLink } from "@/components/ui/TextLink";
+import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { story } = await getDictionary();
 
-  return {
-    title: story.title,
-    description: story.description,
-    alternates: {
-      languages: Object.fromEntries(locales.map((locale) => [locale, localePath(locale, "/our-story")])),
-    },
-  };
+  return pageMetadata({ path: "/our-story", title: story.title, description: story.description });
 }
 
 export default async function OurStoryPage() {

@@ -3,7 +3,8 @@ import { Bodoni_Moda, Jost } from "next/font/google";
 import { locales } from "@/i18n/config";
 import { getDictionary, getLocale } from "@/i18n/get-dictionary";
 import { getSettings } from "@/lib/site-content";
-import { localePath } from "@/lib/paths";
+import { absoluteUrl, isIndexable, LOGO_PATH, pageMetadata, SITE_URL } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { Header } from "@/components/layout/Header";
 import { NavigationEffects } from "@/components/layout/NavigationEffects";
 import { Footer } from "@/components/layout/Footer";
@@ -22,12 +23,13 @@ export async function generateStaticParams() {
 export async function generateMetadata(): Promise<Metadata> {
   const dict = await getDictionary();
   return {
+    // Defaults for every page; each page adds its own canonical, hreflang and share tags.
+    ...(await pageMetadata({ path: "", title: dict.meta.title, socialTitle: dict.meta.title, description: dict.meta.description })),
+    metadataBase: new URL(SITE_URL),
     title: { default: dict.meta.title, template: "%s | Camp Bali" },
-    description: dict.meta.description,
     icons: { icon: "/icon.svg" },
-    alternates: {
-      languages: Object.fromEntries(locales.map((l) => [l, localePath(l)])),
-    },
+    // Only the production site is indexed (see isIndexable).
+    robots: isIndexable ? undefined : { index: false, follow: false },
   };
 }
 
@@ -48,6 +50,20 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
         <Footer locale={locale} dict={dict} site={settings} />
         <FloatingListButton locale={locale} label={dict.nav.inquiry} />
         <EditorSlot />
+        <JsonLd
+          data={{
+            "@context": "https://schema.org",
+            "@type": "Organization",
+            name: settings.name,
+            url: SITE_URL,
+            logo: absoluteUrl(LOGO_PATH),
+            description: dict.meta.description,
+            ...(settings.email ? { email: settings.email } : {}),
+            // Filled from Site Settings once Instagram (or other profiles) are set there.
+            ...(settings.instagram ? { sameAs: [settings.instagram] } : {}),
+            // TODO(owner): add telephone and address (PostalAddress) when the business details are confirmed.
+          }}
+        />
       </body>
     </html>
   );
