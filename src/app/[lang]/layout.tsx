@@ -27,7 +27,17 @@ export async function generateMetadata(): Promise<Metadata> {
     ...(await pageMetadata({ path: "", title: dict.meta.title, socialTitle: dict.meta.title, description: dict.meta.description })),
     metadataBase: new URL(SITE_URL),
     title: { default: dict.meta.title, template: "%s | Camp Bali" },
-    icons: { icon: "/icon.svg" },
+    // favicon.ico and the PNGs (multiples of 48 px) are what Google shows in search results;
+    // the SVG stays for browsers that use it. All are rendered from public/icon.svg.
+    icons: {
+      icon: [
+        { url: "/favicon.ico", sizes: "48x48" },
+        { url: "/icon.svg", type: "image/svg+xml" },
+        { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+        { url: "/icon-512.png", sizes: "512x512", type: "image/png" },
+      ],
+      apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
+    },
     // Only the production site is indexed (see isIndexable).
     robots: isIndexable ? undefined : { index: false, follow: false },
   };
