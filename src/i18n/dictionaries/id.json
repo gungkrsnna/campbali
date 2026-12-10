@@ -13,7 +13,8 @@
     "inquiry": "Daftar Saya",
     "openMenu": "Buka menu",
     "closeMenu": "Tutup menu",
-    "language": "Bahasa"
+    "language": "Bahasa",
+    "wholesale": "Grosir"
   },
   "home": {
     "titleLead": "Berakar di Bali,",
@@ -37,7 +38,7 @@
       },
       {
         "title": "Kirim daftar Anda",
-        "text": "Kirim ke kami lewat WhatsApp dalam satu ketukan, atau unduh sebagai PDF."
+        "text": "Kirim ke kami lewat WhatsApp atau email, atau unduh sebagai PDF."
       },
       {
         "title": "Kami balas langsung",
@@ -52,7 +53,7 @@
     "journeyLink": "Baca kisah kami",
     "businessLabel": "Quality Service · Products of Integrity",
     "businessTitle": "Untuk hotel, spa, kafe & reseller",
-    "businessText": "Pasokan grosir minyak dan bahan pangan kami — hingga jeriken Virgin Coconut Oil 20 liter — dengan layanan langsung dan personal.",
+    "businessText": "Kami memasok toko, spa, hotel, kafe, dan reseller langsung dari Bali. Jika Anda menginginkan harga grosir, sampel, atau bantuan memilih ukuran yang tepat untuk rak atau ruang perawatan Anda, kami senang mendengar dari Anda.",
     "businessWhatsApp": "Hubungi kami via WhatsApp",
     "businessContact": "Cara lain menghubungi kami",
     "businessMessage": "Halo Camp Bali, saya tertarik dengan pasokan grosir / reseller.",
@@ -117,7 +118,10 @@
     "luxeHeroAlt": "Seorang wanita bergaun sutra hijau zamrud berputar anggun, memegang botol kaca kecil berisi minyak kelapa",
     "motionScroll": "Gulir untuk menjelajah",
     "motionScrollHint": "Gulir →",
-    "motionCircle": "Sapa kami di WhatsApp"
+    "motionCircle": "Sapa kami di WhatsApp",
+    "businessEmail": "Kirim email",
+    "businessWholesale": "Bekerja sama dengan Camp Bali",
+    "orderEmail": "Lebih suka email? Kirim daftar Anda ke"
   },
   "story": {
     "title": "Kisah Kami",
@@ -228,7 +232,8 @@
     "addToList": "Tambah ke daftar",
     "inList": "Sudah di daftar",
     "back": "Kembali ke produk",
-    "size": "Ukuran"
+    "size": "Ukuran",
+    "wholesalePricing": "Harga grosir? Email"
   },
   "inquiry": {
     "title": "Daftar Saya",
@@ -253,7 +258,8 @@
     "docTitle": "Permintaan Produk",
     "date": "Tanggal",
     "messageGreeting": "Halo Camp Bali, saya ingin menanyakan produk berikut:",
-    "messageClosing": "Terima kasih!"
+    "messageClosing": "Terima kasih!",
+    "sendEmail": "Kirim lewat email"
   },
   "community": {
     "title": "Komunitas",
@@ -357,6 +363,22 @@
     "location": "Lokasi",
     "locationValue": "Bali, Indonesia"
   },
+  "wholesale": {
+    "title": "Grosir",
+    "description": "Pasokan grosir langsung dari Bali untuk toko, spa, hotel, kafe, dan reseller: Virgin Coconut Oil, minyak cold-pressed, dan bahan pangan alami.",
+    "heroLead": "Bekerja sama",
+    "heroAccent": "dengan Camp Bali",
+    "intro": "Kami memasok toko, spa, hotel, kafe, dan reseller langsung dari Bali. Jika Anda menginginkan harga grosir, sampel, atau bantuan memilih ukuran yang tepat untuk rak atau ruang perawatan Anda, kami senang mendengar dari Anda.",
+    "detailsTitle": "Ceritakan tentang usaha Anda",
+    "details": "Ceritakan sedikit tentang usaha Anda, lokasi Anda, dan produk yang Anda minati. Kami akan membalas secara pribadi dengan informasi ukuran, harga grosir, ketersediaan, dan pilihan pengiriman.",
+    "emailLabel": "Email",
+    "emailButton": "Kirim email",
+    "whatsappButton": "Hubungi kami via WhatsApp",
+    "emailNote": "Lebih suka email? Banyak klien grosir memilihnya — harga, sampel, dan detail pengiriman tetap dalam satu percakapan.",
+    "whatsappMessage": "Halo Camp Bali, saya tertarik dengan pasokan grosir / reseller.",
+    "catalogueLink": "Lihat produk",
+    "ctaTitle": "Mulai pertanyaan grosir"
+  },
   "footer": {
     "tagline": "Aid Through Business — produk alami yang dibuat bersama komunitas desa di Bali.",
     "rights": "Hak cipta dilindungi.",
@@ -365,7 +387,8 @@
     "follow": "Ikuti",
     "whatsapp": "WhatsApp",
     "instagram": "Instagram",
-    "motto": "Quality Service · Products of Integrity"
+    "motto": "Quality Service · Products of Integrity",
+    "wholesale": "Pertanyaan grosir"
   },
   "notFound": {
     "title": "Halaman tidak ditemukan",

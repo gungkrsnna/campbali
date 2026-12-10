@@ -15,12 +15,15 @@ export function HowToOrder({
   steps,
   cta,
   preview,
+  email,
 }: {
   title: string;
   intro: string;
   steps: Step[];
   cta: { href: string; label: string };
   preview: { label: string; brand: string; message: string; reply: string };
+  /** "Prefer email? Send your list to …", shown when an email address is set. */
+  email?: { href: string; address: string; label: string };
 }) {
   return (
     <section className="bg-surface/70 py-16 sm:py-28 lg:py-36">
@@ -54,6 +57,17 @@ export function HowToOrder({
               </li>
             ))}
           </ol>
+
+          {email && (
+            <Reveal delay={400}>
+              <p className="mt-8 max-w-sm leading-relaxed text-muted sm:mt-10">
+                {email.label}{" "}
+                <a href={email.href} className="break-all text-foreground underline decoration-current/30 underline-offset-4 transition-colors hover:text-accent">
+                  {email.address}
+                </a>
+              </p>
+            </Reveal>
+          )}
 
           <Reveal delay={450}>
             <Link href={cta.href} className={`${buttonClass()} mt-8 w-full px-7 py-3 sm:mt-12 sm:w-auto`}>

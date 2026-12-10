@@ -27,6 +27,7 @@ export default async function InquiryPage() {
           browseHref={localePath(locale, "/products")}
           catalogue={products}
           whatsappNumber={settings.whatsappNumber}
+          email={settings.email}
           siteName={settings.name}
         />
       </Container>

@@ -6,6 +6,7 @@ import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/get-dictionary";
 import { inquiry, useInquiryList } from "@/lib/inquiry-store";
 import {
+  buildEmailUrl,
   buildWhatsAppMessage,
   buildWhatsAppUrl,
   downloadInquiryPdf,
@@ -25,6 +26,7 @@ export function InquiryView({
   browseHref,
   catalogue,
   whatsappNumber,
+  email,
   siteName,
 }: {
   locale: Locale;
@@ -32,6 +34,8 @@ export function InquiryView({
   browseHref: string;
   catalogue: Product[];
   whatsappNumber: string;
+  /** Site Settings email; the "Send by email" button is shown only when set. */
+  email: string;
   siteName: string;
 }) {
   const items = useInquiryList();
@@ -59,6 +63,11 @@ export function InquiryView({
     if (!validate()) return;
     const message = buildWhatsAppMessage(items, details, locale, t, catalogue);
     window.open(buildWhatsAppUrl(whatsappNumber, message), "_blank", "noopener");
+  };
+
+  const sendEmail = () => {
+    if (!validate()) return;
+    window.location.href = buildEmailUrl(email, undefined, buildWhatsAppMessage(items, details, locale, t, catalogue));
   };
 
   const downloadPdf = () => {
@@ -150,6 +159,11 @@ export function InquiryView({
           <button type="button" onClick={sendWhatsApp} className={buttonClass()}>
             {t.sendWhatsApp}
           </button>
+          {email && (
+            <button type="button" onClick={sendEmail} className={buttonClass("outline")}>
+              {t.sendEmail}
+            </button>
+          )}
           <button type="button" onClick={downloadPdf} className={buttonClass("outline")}>
             {t.downloadPdf}
           </button>

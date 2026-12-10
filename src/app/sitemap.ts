@@ -5,7 +5,7 @@ import { languageAlternates, pageUrl } from "@/lib/seo";
 
 // Indexable pages (app paths without the locale). /inquiry is a visitor's personal list and is
 // noindex, so it is left out; the old /concept-* links only redirect to Home.
-const STATIC_PATHS = ["", "/our-story", "/ethos", "/products", "/community", "/contact"];
+const STATIC_PATHS = ["", "/our-story", "/ethos", "/products", "/wholesale", "/community", "/contact"];
 
 /**
  * Every public page in English and Indonesian, each with its hreflang alternates. Product pages

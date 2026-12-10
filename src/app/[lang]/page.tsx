@@ -5,7 +5,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { PageTransition } from "@/components/layout/PageTransition";
 import { getSettings, getSiteContent } from "@/lib/site-content";
 import { localePath } from "@/lib/paths";
-import { buildWhatsAppUrl } from "@/lib/inquiry";
+import { buildEmailUrl, buildWhatsAppUrl } from "@/lib/inquiry";
 import { orderPreview } from "@/lib/order-preview";
 import { LuxeHero } from "@/components/concept-luxe/LuxeHero";
 import { LuxeStats } from "@/components/concept-luxe/LuxeStats";
@@ -125,6 +125,7 @@ export default async function HomePage() {
         steps={dict.home.orderSteps}
         cta={{ href: localePath(locale, "/products"), label: dict.home.orderCta }}
         preview={orderPreview(dict, locale, content.products, settings.name)}
+        email={settings.email ? { href: buildEmailUrl(settings.email), address: settings.email, label: dict.home.orderEmail } : undefined}
       />
 
       {content.faqs.length > 0 && (
@@ -155,7 +156,8 @@ export default async function HomePage() {
         title={dict.home.businessTitle}
         text={dict.home.businessText}
         whatsapp={{ href: whatsapp(dict.home.businessMessage), label: dict.home.businessWhatsApp }}
-        contact={{ href: localePath(locale, "/contact"), label: dict.home.businessContact }}
+        email={settings.email ? { href: buildEmailUrl(settings.email), label: dict.home.businessEmail } : undefined}
+        contact={{ href: localePath(locale, "/wholesale"), label: dict.home.businessWholesale }}
         image={{ src: dict.images.homeWholesale, alt: dict.home.luxeHeroAlt }}
       />
 

@@ -11,6 +11,7 @@ export function LuxeBusiness({
   title,
   text,
   whatsapp,
+  email,
   contact,
   image,
 }: {
@@ -18,6 +19,8 @@ export function LuxeBusiness({
   title: string;
   text: string;
   whatsapp: { href: string; label: string };
+  /** Shown beside WhatsApp when an email address is set in Site Settings. */
+  email?: { href: string; label: string };
   contact: { href: string; label: string };
   image: { src: string; alt: string };
 }) {
@@ -32,6 +35,11 @@ export function LuxeBusiness({
             <a href={whatsapp.href} target="_blank" rel="noopener noreferrer" className={`${buttonClass()} w-full px-5 py-3.5 text-center sm:w-auto sm:px-8`}>
               {whatsapp.label}
             </a>
+            {email && (
+              <a href={email.href} className={`${buttonClass("outline")} w-full px-5 py-3.5 text-center sm:w-auto sm:px-8`}>
+                {email.label}
+              </a>
+            )}
             <TextLink href={contact.href}>{contact.label}</TextLink>
           </div>
         </Reveal>

@@ -12,6 +12,7 @@ import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
 import { TextLink } from "@/components/ui/TextLink";
 import { pageMetadata } from "@/lib/seo";
+import { buildEmailUrl } from "@/lib/inquiry";
 import { JsonLd } from "@/components/seo/JsonLd";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -57,7 +58,7 @@ export default async function ContactPage() {
                     <div className="py-5 first:pt-0">
                       <dt className="text-xs text-muted">{t.email}</dt>
                       <dd className="mt-2">
-                        <a href={`mailto:${email}`} className="inline-flex min-h-11 max-w-full items-center break-all text-lg transition-colors hover:text-accent">{email}</a>
+                        <a href={buildEmailUrl(email)} className="inline-flex min-h-11 max-w-full items-center break-all text-lg transition-colors hover:text-accent">{email}</a>
                         <p className="mt-1 text-sm font-light leading-relaxed text-muted">{t.emailText}</p>
                       </dd>
                     </div>

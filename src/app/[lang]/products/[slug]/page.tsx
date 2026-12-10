@@ -4,7 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getDictionary, getLocale } from "@/i18n/get-dictionary";
-import { getProduct, getProducts } from "@/lib/site-content";
+import { getProduct, getProducts, getSettings } from "@/lib/site-content";
+import { buildEmailUrl } from "@/lib/inquiry";
 import { localePath } from "@/lib/paths";
 import { AddToListButton } from "@/components/inquiry/AddToListButton";
 import { ProductOrdering } from "@/components/products/ProductOrdering";
@@ -49,6 +50,7 @@ export default async function ProductPage({
     .slice(0, 3);
 
   const url = pageUrl(locale, `/products/${slug}`);
+  const { email } = await getSettings();
 
   return (
     <PageTransition>
@@ -93,6 +95,14 @@ export default async function ProductPage({
                   <p className="mb-6 text-sm text-muted">{t.availableSizes} <span className="ml-3 text-foreground">{product.variants[0].size}</span></p>
                 )}
                 <AddToListButton variants={product.variants} labels={t} />
+                {email && (
+                  <p className="mt-4 text-sm text-muted">
+                    {t.wholesalePricing}{" "}
+                    <a href={buildEmailUrl(email)} className="break-all text-foreground underline decoration-current/30 underline-offset-4 transition-colors hover:text-accent">
+                      {email}
+                    </a>
+                  </p>
+                )}
                 <p className="mt-5 max-w-md text-sm font-light leading-relaxed text-muted">{t.inquiryNote}</p>
                 <TextLink href={localePath(locale, "/inquiry")} className="mt-5">{dict.nav.inquiry}</TextLink>
               </div>

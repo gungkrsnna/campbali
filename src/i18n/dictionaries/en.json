@@ -13,7 +13,8 @@
     "inquiry": "My List",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
-    "language": "Language"
+    "language": "Language",
+    "wholesale": "Wholesale"
   },
   "home": {
     "titleLead": "Rooted in Bali,",
@@ -37,7 +38,7 @@
       },
       {
         "title": "Send your list",
-        "text": "Send it to us on WhatsApp in one tap, or download it as a PDF."
+        "text": "Send it to us on WhatsApp or by email, or download it as a PDF."
       },
       {
         "title": "We reply personally",
@@ -52,7 +53,7 @@
     "journeyLink": "Read our story",
     "businessLabel": "Quality Service · Products of Integrity",
     "businessTitle": "For hotels, spas, cafés & resellers",
-    "businessText": "Wholesale supply of our oils and pantry products — up to 20-litre containers of Virgin Coconut Oil — with direct, personal service.",
+    "businessText": "We supply shops, spas, hotels, cafés and resellers direct from Bali. If you would like wholesale pricing, samples, or help choosing the right sizes for your shelves or treatment rooms, we would love to hear from you.",
     "businessWhatsApp": "Talk to us on WhatsApp",
     "businessContact": "Other ways to reach us",
     "businessMessage": "Hello Camp Bali, I am interested in wholesale / reseller supply.",
@@ -63,7 +64,7 @@
     "journeyHighlight": "Bali’s first Virgin Coconut Oil",
     "journeyStory": [
       "Nearly two decades ago, our family moved to Bali in search of a simpler life — and so our three children could connect deeply with their Indonesian roots. We came to start an IT business, but high internet costs at the time led us in a new direction.",
-      "Through our company, Consultek, we partnered with Indonesian based NGO's to produce Virgin Coconut Oil — becoming the first VCO producers in Bali. Reaching the shelves of Bali Buddha marked our first major milestone."
+      "Through our company, Consultek, we partnered with Indonesian-based NGOs to produce Virgin Coconut Oil — becoming the first VCO producers in Bali. Reaching the shelves of Bali Buddha marked our first major milestone."
     ],
     "stats": [
       {
@@ -117,7 +118,10 @@
     "luxeHeroAlt": "A woman in an emerald silk dress turning gracefully, holding a small glass bottle of coconut oil",
     "motionScroll": "Scroll to explore",
     "motionScrollHint": "Scroll →",
-    "motionCircle": "Say hello on WhatsApp"
+    "motionCircle": "Say hello on WhatsApp",
+    "businessEmail": "Email us",
+    "businessWholesale": "Work with Camp Bali",
+    "orderEmail": "Prefer email? Send your list to"
   },
   "story": {
     "title": "Our Story",
@@ -135,7 +139,7 @@
     "originsTitle": "Our Origins",
     "origins": [
       "The story of Camp Bali started nearly two decades ago when our family made a life-changing move to Bali. Seeking an escape from the rat race, we wanted our three children to deeply connect with their Indonesian roots. While our initial plan was to establish an IT business, high internet costs at the time led us in a new direction.",
-      "Partnering with Indonesian based NGO's through our company, Consultek, we set out to produce and market high-quality Virgin Coconut Oil (VCO). We were proud pioneers as the first VCO producers in Bali, and reaching the shelves of Bali Buddha marked a major milestone. Over the years, we have expanded into a variety of oils, natural foods, and spa products, with VCO remaining the core of our brand."
+      "Partnering with Indonesian-based NGOs through our company, Consultek, we set out to produce and market high-quality Virgin Coconut Oil (VCO). We were proud pioneers as the first VCO producers in Bali, and reaching the shelves of Bali Buddha marked a major milestone. Over the years, we have expanded into a variety of oils, natural foods, and spa products, with VCO remaining the core of our brand."
     ],
     "timelineTitle": "Milestones",
     "timelineControls": {
@@ -153,7 +157,7 @@
       {
         "year": "2006",
         "title": "Pioneering VCO in Bali",
-        "text": "Partnered with Indonesian based NGO's to launch Bali's first Virgin Coconut Oil brand, landing our first retail partner at Bali Buddha."
+        "text": "Partnered with Indonesian-based NGOs to launch Bali's first Virgin Coconut Oil brand, landing our first retail partner at Bali Buddha."
       },
       {
         "year": "2010s",
@@ -228,7 +232,8 @@
     "addToList": "Add to list",
     "inList": "In your list",
     "back": "Back to products",
-    "size": "Size"
+    "size": "Size",
+    "wholesalePricing": "Wholesale pricing? Email"
   },
   "inquiry": {
     "title": "My List",
@@ -253,7 +258,8 @@
     "docTitle": "Product Inquiry",
     "date": "Date",
     "messageGreeting": "Hello Camp Bali, I would like to inquire about these products:",
-    "messageClosing": "Thank you!"
+    "messageClosing": "Thank you!",
+    "sendEmail": "Send by email"
   },
   "community": {
     "title": "Community",
@@ -357,6 +363,22 @@
     "location": "Location",
     "locationValue": "Bali, Indonesia"
   },
+  "wholesale": {
+    "title": "Wholesale",
+    "description": "Wholesale supply direct from Bali for shops, spas, hotels, cafés and resellers: Virgin Coconut Oil, cold-pressed oils and natural pantry products.",
+    "heroLead": "Work with",
+    "heroAccent": "Camp Bali",
+    "intro": "We supply shops, spas, hotels, cafés and resellers direct from Bali. If you would like wholesale pricing, samples, or help choosing the right sizes for your shelves or treatment rooms, we would love to hear from you.",
+    "detailsTitle": "Tell us about your business",
+    "details": "Tell us a little about your business, where you are located, and the products you are interested in. We will reply personally with sizes, wholesale pricing, availability and delivery options.",
+    "emailLabel": "Email",
+    "emailButton": "Email us",
+    "whatsappButton": "Talk to us on WhatsApp",
+    "emailNote": "Prefer email? Many wholesale clients do — it keeps pricing, samples and delivery details in one thread.",
+    "whatsappMessage": "Hello Camp Bali, I am interested in wholesale / reseller supply.",
+    "catalogueLink": "Browse the products",
+    "ctaTitle": "Start a wholesale enquiry"
+  },
   "footer": {
     "tagline": "Aid Through Business — natural products made with Bali's village communities.",
     "rights": "All rights reserved.",
@@ -365,7 +387,8 @@
     "follow": "Follow",
     "whatsapp": "WhatsApp",
     "instagram": "Instagram",
-    "motto": "Quality Service · Products of Integrity"
+    "motto": "Quality Service · Products of Integrity",
+    "wholesale": "Wholesale enquiries"
   },
   "notFound": {
     "title": "Page not found",

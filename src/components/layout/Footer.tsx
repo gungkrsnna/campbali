@@ -3,7 +3,7 @@ import { locales, localeLabels, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/get-dictionary";
 import { navItems } from "@/content/site";
 import type { SiteSettings } from "@/lib/site-content";
-import { buildWhatsAppUrl } from "@/lib/inquiry";
+import { buildEmailUrl, buildWhatsAppUrl } from "@/lib/inquiry";
 import { localePath } from "@/lib/paths";
 import { Container } from "@/components/ui/Container";
 import { LogoMark } from "@/components/ui/LogoMark";
@@ -62,7 +62,8 @@ export function Footer({ locale, dict, site }: { locale: Locale; dict: Dictionar
             )}
             {site.email && (
               <li>
-                <a href={`mailto:${site.email}`} className={link}>
+                <span className="block text-primary-foreground/80">{t.wholesale}:</span>
+                <a href={buildEmailUrl(site.email)} className={`${link} break-all`}>
                   {site.email}
                 </a>
               </li>

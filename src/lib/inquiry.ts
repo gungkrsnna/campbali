@@ -69,6 +69,15 @@ export function buildWhatsAppMessage(
   ].join("\n");
 }
 
+/** Subject prefilled on every wholesale email link (also lets the inbox filter them). */
+export const WHOLESALE_SUBJECT = "Wholesale enquiry";
+
+/** mailto: link with a prefilled subject (and message, e.g. the inquiry list). */
+export function buildEmailUrl(email: string, subject = WHOLESALE_SUBJECT, body?: string) {
+  const params = [`subject=${encodeURIComponent(subject)}`, ...(body ? [`body=${encodeURIComponent(body)}`] : [])];
+  return `mailto:${email}?${params.join("&")}`;
+}
+
 /** WhatsApp chat link with a prefilled message. Without a number, WhatsApp asks whom to send it to. */
 export function buildWhatsAppUrl(number: string, message: string) {
   return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
