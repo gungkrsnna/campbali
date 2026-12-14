@@ -63,8 +63,8 @@
     "journeyImageAlt": "Setengah buah kelapa segar di atas kain linen alami dalam cahaya matahari lembut",
     "journeyHighlight": "Virgin Coconut Oil pertama di Bali",
     "journeyStory": [
-      "Hampir dua dekade lalu, keluarga kami pindah ke Bali untuk mencari hidup yang lebih sederhana — dan agar ketiga anak kami terhubung erat dengan akar Indonesia mereka. Awalnya kami datang untuk membangun bisnis IT, namun mahalnya biaya internet saat itu membawa kami ke arah yang berbeda.",
-      "Melalui perusahaan kami, Consultek, kami bermitra dengan LSM yang berbasis di Indonesia untuk memproduksi Virgin Coconut Oil — menjadi produsen VCO pertama di Bali. Masuknya produk kami ke rak Bali Buddha menjadi tonggak penting pertama kami."
+      "Hampir dua dekade lalu, keluarga kami pindah ke Bali untuk mencari hidup yang lebih sederhana — dan agar ketiga anak kami terhubung erat dengan akar budaya Indonesia mereka. Awalnya kami datang untuk membangun bisnis IT, namun mahalnya biaya internet saat itu membawa kami ke arah yang berbeda.",
+      "Melalui perusahaan kami, Consultek, kami bermitra dengan LSM yang berbasis di Indonesia untuk memproduksi Virgin Coconut Oil — menjadi produsen VCO pertama di Bali. Masuknya produk kami ke rak Bali Buda menjadi tonggak penting pertama kami."
     ],
     "stats": [
       {
@@ -139,7 +139,7 @@
     "originsTitle": "Awal Mula",
     "origins": [
       "Kisah Camp Bali dimulai hampir dua dekade lalu, ketika keluarga kami memutuskan pindah ke Bali. Kami ingin lepas dari rutinitas yang melelahkan dan ingin ketiga anak kami terhubung erat dengan akar Indonesia mereka. Rencana awal kami adalah membangun bisnis IT, namun mahalnya biaya internet saat itu membawa kami ke arah yang berbeda.",
-      "Melalui perusahaan kami, Consultek, kami bermitra dengan LSM yang berbasis di Indonesia untuk memproduksi dan memasarkan Virgin Coconut Oil (VCO) berkualitas tinggi. Kami bangga menjadi pelopor sebagai produsen VCO pertama di Bali, dan masuknya produk kami ke rak Bali Buddha menjadi tonggak penting. Seiring waktu, kami berkembang ke berbagai minyak, makanan alami, dan produk spa, dengan VCO tetap menjadi inti merek kami."
+      "Melalui perusahaan kami, Consultek, kami bermitra dengan LSM yang berbasis di Indonesia untuk memproduksi dan memasarkan Virgin Coconut Oil (VCO) berkualitas tinggi. Kami bangga menjadi pelopor sebagai produsen VCO pertama di Bali, dan masuknya produk kami ke rak Bali Buda menjadi tonggak penting. Seiring waktu, kami berkembang ke berbagai minyak, makanan alami, dan produk spa, dengan VCO tetap menjadi inti merek kami."
     ],
     "timelineTitle": "Tonggak Perjalanan",
     "timelineControls": {
@@ -157,7 +157,7 @@
       {
         "year": "2006",
         "title": "Pelopor VCO di Bali",
-        "text": "Bermitra dengan LSM yang berbasis di Indonesia meluncurkan merek Virgin Coconut Oil pertama di Bali, dengan Bali Buddha sebagai mitra ritel pertama."
+        "text": "Bermitra dengan LSM yang berbasis di Indonesia meluncurkan merek Virgin Coconut Oil pertama di Bali, dengan Bali Buda sebagai mitra ritel pertama."
       },
       {
         "year": "2010-an",
@@ -365,19 +365,49 @@
   },
   "wholesale": {
     "title": "Grosir",
-    "description": "Pasokan grosir langsung dari Bali untuk toko, spa, hotel, kafe, dan reseller: Virgin Coconut Oil, minyak cold-pressed, dan bahan pangan alami.",
-    "heroLead": "Bekerja sama",
+    "description": "Camp Bali memasok minyak cold-pressed dan bahan pangan alami untuk toko, spa, hotel, kafe dan reseller di seluruh Bali. Tidak ada minimum pemesanan.",
+    "heroLead": "Bekerja Sama",
     "heroAccent": "dengan Camp Bali",
-    "intro": "Kami memasok toko, spa, hotel, kafe, dan reseller langsung dari Bali. Jika Anda menginginkan harga grosir, sampel, atau bantuan memilih ukuran yang tepat untuk rak atau ruang perawatan Anda, kami senang mendengar dari Anda.",
-    "detailsTitle": "Ceritakan tentang usaha Anda",
-    "details": "Ceritakan sedikit tentang usaha Anda, lokasi Anda, dan produk yang Anda minati. Kami akan membalas secara pribadi dengan informasi ukuran, harga grosir, ketersediaan, dan pilihan pengiriman.",
-    "emailLabel": "Email",
+    "intro": [
+      "Camp Bali memasok minyak cold-pressed dan bahan pangan alami untuk toko, spa, hotel, kafe dan reseller di seluruh Bali. Produk kami dibuat bersama petani desa di Bali, dan sebagian besar stokis kami menyediakan beberapa ukuran — dari botol 100 ml untuk rak toko hingga 20 L untuk spa dan dapur.",
+      "Baik Anda mengelola toko, spa, hotel atau kafe, maupun memesan untuk kebutuhan rumah tangga, Anda dipersilakan memesan dari kami. Tidak ada minimum pemesanan."
+    ],
     "emailButton": "Kirim email",
     "whatsappButton": "Hubungi kami via WhatsApp",
-    "emailNote": "Lebih suka email? Banyak klien grosir memilihnya — harga, sampel, dan detail pengiriman tetap dalam satu percakapan.",
     "whatsappMessage": "Halo Camp Bali, saya tertarik dengan pasokan grosir / reseller.",
-    "catalogueLink": "Lihat produk",
-    "ctaTitle": "Mulai pertanyaan grosir"
+    "termsTitle": "Pemesanan dengan Camp Bali",
+    "terms": [
+      {
+        "title": "Tidak ada minimum pemesanan",
+        "text": "Pesan sesuai kebutuhan Anda, kapan pun Anda membutuhkannya."
+      },
+      {
+        "title": "Ukuran",
+        "text": "Minyak kami tersedia dalam ukuran 100 ml, 300 ml, 1 L dan 20 L. Kelapa kering dan tepung pisang hijau juga tersedia."
+      },
+      {
+        "title": "Harga",
+        "text": "Harga grosir diberikan berdasarkan permintaan, tergantung produk, ukuran dan jumlah. Kirim email ke info@campbali.com dan kami akan mengirimkan harga terbaru kami."
+      },
+      {
+        "title": "Pembayaran",
+        "text": "Transfer bank atau tunai. Syarat pembayaran dapat diatur untuk stokis tetap."
+      },
+      {
+        "title": "Sampel",
+        "text": "Sampel gratis tersedia untuk klien baru dan produk baru, agar Anda dapat mencoba sebelum menjualnya."
+      },
+      {
+        "title": "Pengiriman",
+        "text": "Kami melayani pengiriman di Bali — Rp35.000 untuk area Canggu, hingga Rp50.000 untuk Ubud, Jimbaran dan Nusa Dua. Kami tidak melayani pengambilan langsung dari tempat produksi kami; pelanggan eceran juga dapat menemukan produk Camp Bali di toko-toko stokis di Bali."
+      },
+      {
+        "title": "Pengembalian",
+        "text": "Jika barang tiba dalam keadaan rusak, silakan hubungi kami dan kami akan menyelesaikannya."
+      }
+    ],
+    "ctaTitle": "Mulai Pertanyaan Grosir",
+    "ctaText": "Gunakan tombol My List untuk menyusun pesanan Anda dan kirimkan kepada kami melalui email atau WhatsApp, atau tulis langsung ke info@campbali.com. Ceritakan tentang toko, spa atau usaha Anda dan produk yang Anda minati, dan kami akan membalas dengan harga dan pilihan sampel."
   },
   "footer": {
     "tagline": "Aid Through Business — produk alami yang dibuat bersama komunitas desa di Bali.",

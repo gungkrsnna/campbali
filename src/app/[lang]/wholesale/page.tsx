@@ -17,9 +17,9 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 /**
- * The page to send to prospective stockists: the "Work with Camp Bali" invitation with email
- * and WhatsApp, once near the top and again at the bottom. Email and WhatsApp come from
- * Site Settings; each one is shown only when it is set.
+ * The page to send to prospective stockists: the "Work with Camp Bali" invitation, the ordering
+ * terms, and email / WhatsApp at the top and bottom. Email and WhatsApp come from Site Settings;
+ * the email button is shown only when an address is set.
  */
 export default async function WholesalePage() {
   const locale = await getLocale();
@@ -28,7 +28,7 @@ export default async function WholesalePage() {
   const { email, whatsappNumber } = await getSettings();
 
   const actions = (
-    <div className="flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
+    <div className="flex w-full flex-col items-start gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
       {email && (
         <a href={buildEmailUrl(email)} className={`${buttonClass()} w-full px-7 py-3 sm:w-auto`}>
           {t.emailButton}
@@ -48,36 +48,37 @@ export default async function WholesalePage() {
   return (
     <PageTransition>
       <section aria-labelledby="wholesale-title">
-        <Container className="pb-16 pt-12 sm:pb-24 sm:pt-24 lg:pb-28 lg:pt-28">
-          <div className="grid gap-10 md:gap-14 lg:grid-cols-12 lg:items-start lg:gap-12 xl:gap-16">
-            <div className="min-w-0 lg:col-span-7">
-              <Eyebrow className="motion-safe:animate-fade-up">{t.title}</Eyebrow>
-              <h1 id="wholesale-title" className="mt-7 text-balance font-serif text-[clamp(2.5rem,10vw,4rem)] font-normal leading-[1.08] lg:text-6xl xl:text-7xl motion-safe:animate-fade-up [animation-delay:100ms]">
-                {t.heroLead}<span className="mt-1 block italic text-accent">{t.heroAccent}</span>
-              </h1>
-              <p className="mt-6 max-w-xl text-base font-light leading-relaxed text-muted sm:mt-8 sm:text-lg motion-safe:animate-fade-up [animation-delay:200ms]">{t.intro}</p>
-              <div className="mt-8 sm:mt-10 motion-safe:animate-fade-up [animation-delay:300ms]">{actions}</div>
+        <Container className="pb-14 pt-12 sm:pb-20 sm:pt-24 lg:pb-24 lg:pt-28">
+          <div className="max-w-3xl">
+            <Eyebrow className="motion-safe:animate-fade-up">{t.title}</Eyebrow>
+            <h1 id="wholesale-title" className="mt-7 text-balance font-serif text-[clamp(2.5rem,10vw,4rem)] font-normal leading-[1.08] lg:text-6xl xl:text-7xl motion-safe:animate-fade-up [animation-delay:100ms]">
+              {t.heroLead}<span className="mt-1 block italic text-accent">{t.heroAccent}</span>
+            </h1>
+            <div className="mt-6 space-y-4 text-base font-light leading-relaxed text-muted sm:mt-8 sm:text-lg motion-safe:animate-fade-up [animation-delay:200ms]">
+              {t.intro.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
             </div>
-
-            <Reveal className="min-w-0 lg:col-span-5">
-              <div className="border-t border-border pt-7 sm:pt-8 lg:mt-24">
-                <h2 className="font-serif text-2xl font-normal leading-tight sm:text-3xl">{t.detailsTitle}</h2>
-                <p className="mt-4 font-light leading-relaxed text-muted">{t.details}</p>
-                {email && (
-                  <dl className="mt-7 border-t border-border pt-5">
-                    <dt className="text-xs text-muted">{t.emailLabel}</dt>
-                    <dd className="mt-2">
-                      <a href={buildEmailUrl(email)} className="inline-flex min-h-11 max-w-full items-center break-all text-lg transition-colors hover:text-accent">
-                        {email}
-                      </a>
-                      <p className="mt-1 text-sm font-light leading-relaxed text-muted">{t.emailNote}</p>
-                    </dd>
-                  </dl>
-                )}
-                <TextLink href={localePath(locale, "/products")} className="mt-6">{t.catalogueLink}</TextLink>
-              </div>
-            </Reveal>
+            <div className="mt-8 sm:mt-10 motion-safe:animate-fade-up [animation-delay:300ms]">{actions}</div>
           </div>
+        </Container>
+      </section>
+
+      <section aria-labelledby="wholesale-terms-title" className="border-t border-border py-14 sm:py-20 lg:py-24">
+        <Container className="grid gap-8 lg:grid-cols-12 lg:gap-12">
+          <Reveal className="min-w-0 lg:col-span-4">
+            <h2 id="wholesale-terms-title" className="text-balance font-serif text-3xl font-normal leading-tight sm:text-4xl">{t.termsTitle}</h2>
+          </Reveal>
+          <Reveal delay={100} className="min-w-0 lg:col-span-8">
+            <dl className="divide-y divide-border border-y border-border">
+              {t.terms.map((term) => (
+                <div key={term.title} className="grid gap-1 py-5 sm:grid-cols-3 sm:gap-6">
+                  <dt className="font-medium text-foreground">{term.title}</dt>
+                  <dd className="font-light leading-relaxed text-muted sm:col-span-2">{term.text}</dd>
+                </div>
+              ))}
+            </dl>
+          </Reveal>
         </Container>
       </section>
 
@@ -85,10 +86,11 @@ export default async function WholesalePage() {
         <Container className="grid gap-7 lg:grid-cols-12 lg:items-center lg:gap-12">
           <Reveal className="min-w-0 lg:col-span-7">
             <h2 id="wholesale-cta-title" className="text-balance font-serif text-3xl font-normal leading-tight sm:text-4xl">{t.ctaTitle}</h2>
-            <p className="mt-4 max-w-xl font-light leading-relaxed text-muted">{t.details}</p>
+            <p className="mt-4 max-w-xl font-light leading-relaxed text-muted">{t.ctaText}</p>
           </Reveal>
-          <Reveal delay={100} className="lg:col-span-5 lg:flex lg:justify-end">
+          <Reveal delay={100} className="flex flex-col items-start gap-5 lg:col-span-5 lg:items-end">
             {actions}
+            <TextLink href={localePath(locale, "/inquiry")}>{dict.nav.inquiry}</TextLink>
           </Reveal>
         </Container>
       </section>

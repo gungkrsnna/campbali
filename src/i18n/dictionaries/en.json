@@ -64,7 +64,7 @@
     "journeyHighlight": "Bali’s first Virgin Coconut Oil",
     "journeyStory": [
       "Nearly two decades ago, our family moved to Bali in search of a simpler life — and so our three children could connect deeply with their Indonesian roots. We came to start an IT business, but high internet costs at the time led us in a new direction.",
-      "Through our company, Consultek, we partnered with Indonesian-based NGOs to produce Virgin Coconut Oil — becoming the first VCO producers in Bali. Reaching the shelves of Bali Buddha marked our first major milestone."
+      "Through our company, Consultek, we partnered with Indonesian-based NGOs to produce Virgin Coconut Oil — becoming the first VCO producers in Bali. Reaching the shelves of Bali Buda marked our first major milestone."
     ],
     "stats": [
       {
@@ -139,7 +139,7 @@
     "originsTitle": "Our Origins",
     "origins": [
       "The story of Camp Bali started nearly two decades ago when our family made a life-changing move to Bali. Seeking an escape from the rat race, we wanted our three children to deeply connect with their Indonesian roots. While our initial plan was to establish an IT business, high internet costs at the time led us in a new direction.",
-      "Partnering with Indonesian-based NGOs through our company, Consultek, we set out to produce and market high-quality Virgin Coconut Oil (VCO). We were proud pioneers as the first VCO producers in Bali, and reaching the shelves of Bali Buddha marked a major milestone. Over the years, we have expanded into a variety of oils, natural foods, and spa products, with VCO remaining the core of our brand."
+      "Partnering with Indonesian-based NGOs through our company, Consultek, we set out to produce and market high-quality Virgin Coconut Oil (VCO). We were proud pioneers as the first VCO producers in Bali, and reaching the shelves of Bali Buda marked a major milestone. Over the years, we have expanded into a variety of oils, natural foods, and spa products, with VCO remaining the core of our brand."
     ],
     "timelineTitle": "Milestones",
     "timelineControls": {
@@ -157,7 +157,7 @@
       {
         "year": "2006",
         "title": "Pioneering VCO in Bali",
-        "text": "Partnered with Indonesian-based NGOs to launch Bali's first Virgin Coconut Oil brand, landing our first retail partner at Bali Buddha."
+        "text": "Partnered with Indonesian-based NGOs to launch Bali's first Virgin Coconut Oil brand, landing our first retail partner at Bali Buda."
       },
       {
         "year": "2010s",
@@ -365,19 +365,49 @@
   },
   "wholesale": {
     "title": "Wholesale",
-    "description": "Wholesale supply direct from Bali for shops, spas, hotels, cafés and resellers: Virgin Coconut Oil, cold-pressed oils and natural pantry products.",
+    "description": "Camp Bali supplies cold-pressed oils and natural pantry goods to shops, spas, hotels, cafés and resellers across Bali. No minimum order.",
     "heroLead": "Work with",
     "heroAccent": "Camp Bali",
-    "intro": "We supply shops, spas, hotels, cafés and resellers direct from Bali. If you would like wholesale pricing, samples, or help choosing the right sizes for your shelves or treatment rooms, we would love to hear from you.",
-    "detailsTitle": "Tell us about your business",
-    "details": "Tell us a little about your business, where you are located, and the products you are interested in. We will reply personally with sizes, wholesale pricing, availability and delivery options.",
-    "emailLabel": "Email",
+    "intro": [
+      "Camp Bali supplies cold-pressed oils and natural pantry goods to shops, spas, hotels, cafés and resellers across Bali. Our products are made with Balinese village growers, and most of our stockists carry several sizes — from 100 ml bottles for retail shelves to 20 L for spas and kitchens.",
+      "Whether you run a shop, a spa, a hotel or a café, or you are ordering for your own home, you are welcome to order from us. There is no minimum order."
+    ],
     "emailButton": "Email us",
     "whatsappButton": "Talk to us on WhatsApp",
-    "emailNote": "Prefer email? Many wholesale clients do — it keeps pricing, samples and delivery details in one thread.",
     "whatsappMessage": "Hello Camp Bali, I am interested in wholesale / reseller supply.",
-    "catalogueLink": "Browse the products",
-    "ctaTitle": "Start a wholesale enquiry"
+    "termsTitle": "Ordering with Camp Bali",
+    "terms": [
+      {
+        "title": "No minimum order",
+        "text": "Order what you need, when you need it."
+      },
+      {
+        "title": "Sizes",
+        "text": "Our oils come in 100 ml, 300 ml, 1 L and 20 L. Dried coconut and green banana flour are also available."
+      },
+      {
+        "title": "Pricing",
+        "text": "Wholesale pricing is quoted on enquiry, depending on product, size and quantity. Email us at info@campbali.com and we will send you our current prices."
+      },
+      {
+        "title": "Payment",
+        "text": "Bank transfer or cash. Payment terms can be arranged for regular stockists."
+      },
+      {
+        "title": "Samples",
+        "text": "Free samples are available for new clients and for new products, so you can try before you stock."
+      },
+      {
+        "title": "Delivery",
+        "text": "We deliver within Bali — Rp35,000 in the Canggu area, up to Rp50,000 for Ubud, Jimbaran and Nusa Dua. We don't offer pickup from our production site; retail customers can also find Camp Bali products in stockist shops around Bali."
+      },
+      {
+        "title": "Returns",
+        "text": "If goods arrive damaged, please contact us and we will sort it out."
+      }
+    ],
+    "ctaTitle": "Start a wholesale enquiry",
+    "ctaText": "Use the My List button to build your order and send it to us by email or WhatsApp, or write to us directly at info@campbali.com. Tell us about your shop, spa or business and what you are interested in, and we will reply with pricing and sample options."
   },
   "footer": {
     "tagline": "Aid Through Business — natural products made with Bali's village communities.",
