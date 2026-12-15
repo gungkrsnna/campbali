@@ -54,7 +54,7 @@ export const faqs: Faq[] = [
     },
     answer: {
       en: "Keep it closed, away from direct sunlight. Below about 24°C it turns solid and white — that is natural; it melts again in the warmth.",
-      id: "Simpan tertutup dan jauh dari sinar matahari langsung. Di bawah sekitar 24°C minyak akan membeku dan memutih — itu alami; akan mencair lagi saat hangat.",
+      id: "Simpan tertutup dan jauh dari sinar matahari langsung. Di bawah suhu sekitar 24°C minyak akan membeku dan memutih — itu alami; akan mencair lagi saat hangat.",
     },
   },
   {

@@ -237,7 +237,7 @@
   },
   "inquiry": {
     "title": "My List",
-    "intro": "Review your list, fill in your details, then send it to us on WhatsApp or download it as a PDF.",
+    "intro": "Review your list, fill in your details, then send it to us on WhatsApp or by email, or download it as a PDF.",
     "empty": "Your list is empty.",
     "browse": "Browse products",
     "product": "Product",
@@ -399,7 +399,7 @@
       },
       {
         "title": "Delivery",
-        "text": "We deliver within Bali — Rp35,000 in the Canggu area, up to Rp50,000 for Ubud, Jimbaran and Nusa Dua. We don't offer pickup from our production site; retail customers can also find Camp Bali products in stockist shops around Bali."
+        "text": "We deliver within Bali — Rp35,000 in the Canggu area, up to Rp50,000 for Ubud, Jimbaran and Nusa Dua. Or you can come directly to our office. Retail customers can also find Camp Bali products in stockist shops around Bali."
       },
       {
         "title": "Returns",
