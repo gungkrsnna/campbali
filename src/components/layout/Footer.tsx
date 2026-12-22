@@ -105,7 +105,8 @@ export function Footer({ locale, dict, site }: { locale: Locale; dict: Dictionar
       </Container>
 
       <Container className="border-t border-primary-foreground/15 py-6 text-xs text-primary-foreground/60">
-        © {site.name}. {t.rights}
+        {/* One text node, so copied or scanned text keeps its spaces ("© Camp Bali. All rights reserved."). */}
+        {`© ${site.name}. ${t.rights}`}
       </Container>
     </footer>
   );
